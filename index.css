@@ -1,5 +1,5 @@
 body{
-    background-image: url('assets/runnerbg.png');
+    background-image: url('assets/bg.jpeg');
     background-size: cover;
     background-repeat: no-repeat;
     background-attachment: fixed;
@@ -7,7 +7,7 @@ body{
 }
 
 h1{
-    color: #72a5df;
+    color: #c78a57;
     font-family: 'Arial', sans-serif;
     text-align: center;
     margin-top: 0px;
@@ -20,7 +20,7 @@ h1{
 }
 
 button {
-  background-color: #72a5df;
+  background-color: #c78a57;
   color: white;
   border: none;
   padding: 10px 20px;
@@ -31,13 +31,13 @@ button {
 }
 
 #highScore {
-  color: #72a5df;
+  color: #c78a57;
   font-family: 'Arial', sans-serif;
   font-weight: bold;
 }
   
 button:hover {
-  background-color: #5a8ac4;
+  background-color: #c09452;
 }
 
 #hamburger {
