@@ -19,10 +19,10 @@ run3.src = "assets/run3.png";
 jumpImage.src = "assets/jump.png";
 
 let bgImage = new Image();
-bgImage.src = "assets/snowbg.jpg";
+bgImage.src = "assets/bg.jpeg";
 
-let snowflakeImg = new Image();
-snowflakeImg.src = "assets/snowflake.png";
+let fishImg = new Image();
+fishImg.src = "assets/fish.png";
 
 let runImage = [run1, run2, run3];
 
@@ -53,35 +53,36 @@ if (difficulty === 'hard') {
   spawnTime = 700;
 }
 
-let globeArray = [];
 
-let globeHeight = canvas.height * 0.15;
-let globe1Width = globeHeight ;
-let globe2Width = globeHeight;
-let globe3Width = globeHeight;
+let obstacleArray = [];
 
-
-let globeX = canvas.width;
-let globeY = groundY + playerHeight - globeHeight;
+let obstacleHeight = canvas.height * 0.15;
+let obstacle1Width = obstacleHeight ;
+let obstacle2Width = obstacleHeight;
+let obstacle3Width = obstacleHeight;
 
 
-globe1Img = new Image();
-globe1Img.src = "assets/globe1.png";
+let obstacleX = canvas.width;
+let obstacleY = groundY + playerHeight - obstacleHeight;
 
-globe2Img = new Image();
-globe2Img.src = "assets/globe2.png";
 
-globe3Img = new Image();
-globe3Img.src = "assets/globe3.png";
+obstacle1Img = new Image();
+obstacle1Img.src = "assets/obstacle1.png";
 
-let snowflakeArray = [];
-let snowflakeSize = canvas.height * 0.07;
-let snowflakesCollected = 0;
+obstacle2Img = new Image();
+obstacle2Img.src = "assets/obstacle2.png";
+
+obstacle3Img = new Image();
+obstacle3Img.src = "assets/glob3.png";
+
+let fishArray = [];
+let fishSize = canvas.height * 0.07;
+let fishsCollected = 0;
 
     let gameOver = false;
     let score = 0;
 
-    // draws a picture, or a white box if the picture file is missing
+    // draw a picture, or a white box if the picture file is missing, doesnt work without it for somwreason so dont remove ittt 
 function drawPicture(img, x, y, w, h) {
   if (img.complete && img.naturalWidth > 0) {
     context.drawImage(img, x, y, w, h);
@@ -126,49 +127,49 @@ function spawnObstacle() {
   }
 
 
-  let globe = {
+  let obstacle = {
         img : null,
-        x : globeX,
-        y : globeY,
+        x : obstacleX,
+        y : obstacleY,
         width : null,
-        height: globeHeight
+        height: obstacleHeight
     }
 
-    let placeglobeChance = Math.random(); 
+    let placeobstacleChance = Math.random(); 
 
-    if (placeglobeChance > .90) { 
-        globe.img = globe3Img;
-        globe.width = globe3Width;
-        globeArray.push(globe);
+    if (placeobstacleChance > .90) { 
+        obstacle.img = obstacle3Img;
+        obstacle.width = obstacle3Width;
+        obstacleArray.push(obstacle);
     }
-    else if (placeglobeChance > .70) { 
-        globe.img = globe2Img;
-        globe.width = globe2Width;
-        globeArray.push(globe);
+    else if (placeobstacleChance > .70) { 
+        obstacle.img = obstacle2Img;
+        obstacle.width = obstacle2Width;
+        obstacleArray.push(obstacle);
     }
-    else if (placeglobeChance > .50) {
-        globe.img = globe1Img;
-        globe.width = globe1Width;
-        globeArray.push(globe);
+    else if (placeobstacleChance > .50) {
+        obstacle.img = obstacle1Img;
+        obstacle.width = obstacle1Width;
+        obstacleArray.push(obstacle);
     }
 
-    if (globeArray.length > 5) {
-        globeArray.shift(); //removes the first element from the array so that the array doesn't constantly grow
+    if (obstacleArray.length > 5) {
+        obstacleArray.shift(); //removes the first element from the array so that the array doesn't constantly grow
     }
 }
 
-function spawnSnowflake() {
+function spawnfish() {
   if (!started || gameOver) {
     return;
   }
 
-  let snowflake = {
+  let fish = {
     x: canvas.width,
-    y: groundY + playerHeight - snowflakeSize - Math.random() * 130,
-    width: snowflakeSize,
-    height: snowflakeSize
+    y: groundY + playerHeight - fishSize - Math.random() * 130,
+    width: fishSize,
+    height: fishSize
   }
-  snowflakeArray.push(snowflake);
+  fishArray.push(fish);
 }
 
 
@@ -222,17 +223,16 @@ let player = { x: playerX, y: playerY, width: playerWidth, height: playerHeight 
 
 
 
-
-for (let i = snowflakeArray.length - 1; i >= 0; i--) {
-  let flake = snowflakeArray[i];
+for (let i = fishArray.length - 1; i >= 0; i--) {
+  let flake = fishArray[i];
   flake.x += velocityX;
-  drawPicture(snowflakeImg, flake.x, flake.y, flake.width, flake.height);
+  drawPicture(fishImg, flake.x, flake.y, flake.width, flake.height);
 
 if (detectCollision(player, flake)) {
-    snowflakeArray.splice(i, 1);
+    fishArray.splice(i, 1);
     score = score + 1;
 } else if (flake.x + flake.width < 0) {
-    snowflakeArray.splice(i, 1);
+    fishArray.splice(i, 1);
   }
 }
 
@@ -240,13 +240,13 @@ if (detectCollision(player, flake)) {
 
 
 
-for (let i =0; i < globeArray.length; i++) {
-  let globe = globeArray[i];
-      globe.x += velocityX;
-      context.drawImage(globe.img, globe.x, globe.y, globe.width, globe.height)
+for (let i =0; i < obstacleArray.length; i++) {
+  let obstacle = obstacleArray[i];
+      obstacle.x += velocityX;
+      context.drawImage(obstacle.img, obstacle.x, obstacle.y, obstacle.width, obstacle.height)
 
 
-  if (detectCollision(player, globe)) {
+  if (detectCollision(player, obstacle)) {
     gameOver = true;
     context.fillStyle = "black";
     context.font = "40px sans-serif";
@@ -268,7 +268,7 @@ for (let i =0; i < globeArray.length; i++) {
   
 requestAnimationFrame(update);
 setInterval(spawnObstacle, spawnTime);
-setInterval(spawnSnowflake, 1500);
+setInterval(spawnfish, 1500);
 
 document.getElementById('hamburger').addEventListener('click', () => {
 let menu = document.getElementById('sideMenu')
